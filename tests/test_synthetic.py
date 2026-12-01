@@ -10,8 +10,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PLATFORM = os.environ.get("SYSOPTY_PLATFORM_ROOT")
-needs_platform = pytest.mark.skipif(not PLATFORM, reason="reads the engine's parsers: set SYSOPTY_PLATFORM_ROOT to a platform checkout")
+PLATFORM = os.environ.get("SYSDOCO_PLATFORM_ROOT")
+needs_platform = pytest.mark.skipif(not PLATFORM, reason="reads the engine's parsers: set SYSDOCO_PLATFORM_ROOT to a platform checkout")
 sys.path.insert(0, str(ROOT / "build" / "synthetic"))
 pd = pytest.importorskip("pandas")
 import network as N    # noqa: E402
@@ -146,7 +146,7 @@ def test_public_addresses_are_documentation_ranges(net):
                 assert ip.is_private or any(ip in r for r in V.DOC_RANGES), (d.hostname, a)
 
 
-RULES = Path(os.environ.get("SYSOPTY_PRIVATE_RULES") or ROOT / "no-private-rules")
+RULES = Path(os.environ.get("SYSDOCO_PRIVATE_RULES") or ROOT / "no-private-rules")
 
 
 @pytest.mark.skipif(not RULES.exists(), reason="private rules are only on the asset build machine")

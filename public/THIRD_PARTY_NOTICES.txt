@@ -1,8 +1,8 @@
-Sysopty website: third-party software and fonts
+SysDoco website: third-party software and fonts
 ================================================
 
-The Sysopty website and the Sysopty software are proprietary. Copyright (c) 2026 Sysopty.
-All rights reserved. Nothing on this website grants a licence to the Sysopty software.
+The SysDoco website and the SysDoco software are proprietary. Copyright (c) 2026 SysDoco.
+All rights reserved. Nothing on this website grants a licence to the SysDoco software.
 
 The website uses the following third-party components under their own licences.
 
@@ -16,4 +16,4 @@ Poppins (font)
 
 Product and company names (Cisco, Extreme Networks, Palo Alto Networks, Fortinet and others)
 are trademarks of their respective owners and are used only to describe compatibility.
-The icons, illustrations and product screenshots on this website were created for Sysopty.
+The icons, illustrations and product screenshots on this website were created for SysDoco.

@@ -24,7 +24,7 @@ ALLOWED_PUBLIC = {".html", ".css", ".js", ".webp", ".png", ".svg", ".ico", ".wof
 FORBIDDEN_NAMES = {"private_rules.json", ".env", "manifest.json"}
 FORBIDDEN_SUFFIXES = {".pdf", ".xlsx", ".json", ".dot", ".py", ".pyc", ".log", ".zip"}
 # public/ path -> SHA-256 of the reviewed file.
-APPROVED_DOCUMENTS: dict[str, str] = {}   # none published: Sysopty has no downloadable document yet
+APPROVED_DOCUMENTS: dict[str, str] = {}   # none published: SysDoco has no downloadable document yet
 
 
 def collect() -> list[Path]:
@@ -51,7 +51,7 @@ def collect() -> list[Path]:
 def build(out: Path) -> Path:
     files = collect()
     out.mkdir(parents=True, exist_ok=True)
-    name = f"sysopty-site-{time.strftime('%Y%m%d-%H%M%S')}"
+    name = f"sysdoco-site-{time.strftime('%Y%m%d-%H%M%S')}"
     archive = out / f"{name}.zip"
     lines = []
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:

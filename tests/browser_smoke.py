@@ -1,4 +1,4 @@
-"""Browser smoke test for the Sysopty site (Playwright + Chromium).
+"""Browser smoke test for the SysDoco site (Playwright + Chromium).
 
     python tests/browser_smoke.py [--base http://127.0.0.1:5090] [--out DIR]
 

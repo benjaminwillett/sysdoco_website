@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /demo/
 
-Sitemap: https://sysopty.com/sitemap.xml
+Sitemap: https://sysdoco.com/sitemap.xml

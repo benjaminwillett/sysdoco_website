@@ -1,13 +1,13 @@
 # Synthetic evidence generator
 
-The website's demonstration assets are produced by the real Sysopty engine from **synthetic evidence**: files in exactly the formats Sysopty's collectors write, generated from the fictional Riverside Technology Group design (SYNTHETIC_NETWORK_DESIGN.md). The engine is not modified. It reads the files as it would read any saved collection.
+The website's demonstration assets are produced by the real SysDoco engine from **synthetic evidence**: files in exactly the formats SysDoco's collectors write, generated from the fictional Riverside Technology Group design (SYNTHETIC_NETWORK_DESIGN.md). The engine is not modified. It reads the files as it would read any saved collection.
 
 ## Components
 
 | File | Purpose |
 |---|---|
 | `build/synthetic/network.py` | The network design as code. `build()` returns sites, devices, links, VLANs, addresses and services. |
-| `build/synthetic/evidence.py` | Writes the design as Sysopty evidence: audit workbooks, mapping workbook, raw command output, backups and topology-builder inputs. |
+| `build/synthetic/evidence.py` | Writes the design as SysDoco evidence: audit workbooks, mapping workbook, raw command output, backups and topology-builder inputs. |
 | `build/synthetic/engine.py` | Copies the product's code into an isolated engine folder (allowlist), registers the synthetic customer and sites, builds maps and runs reports. |
 | `build/synthetic/validate.py` | Consistency checks of the design and the written evidence. |
 | `build/make_synthetic_assets.py` | The pipeline: engine → evidence → reports → VLAN maps → demo → images → validate → leak check. |
@@ -80,19 +80,19 @@ Every other collected asset has an active contract. In July both of c9300-hq-a03
 **Where the engine's model shapes the design:**
 - **Fortinet:** there is no FortiGate collector, so FortiGates are LLDP neighbours.
 - **Routers:** there is no router device kind, so routers are uncollected carrier CPE.
-- **Distribution tier:** Sysopty tiers by name (`-cNN` is core), so distribution switches are named `-c03/-c04`.
+- **Distribution tier:** SysDoco tiers by name (`-cNN` is core), so distribution switches are named `-c03/-c04`.
 - **Extreme interfaces:** Fabric Engine (VOSS) names its ports `1/1`, not EXOS-style `1:1`.
 
 ## Running it
 
 ```bash
-cd sysopty_website
+cd sysdoco_website
 python build/make_synthetic_assets.py              # every stage, about 15 minutes
 python build/make_synthetic_assets.py --stage validate
 python -m pytest tests                             # includes tests/test_synthetic.py
 ```
 
-Work files go to `%LOCALAPPDATA%\SysoptySiteBuild\synthetic` (override with `SYSOPTY_SYNTH_WORK`):
+Work files go to `%LOCALAPPDATA%\SysDocoSiteBuild\synthetic` (override with `SYSDOCO_SYNTH_WORK`):
 - `engine/` is the isolated engine copy;
 - `artifacts/` is the synthetic customer;
 - `reports/` holds the five reports;
@@ -109,9 +109,9 @@ The engine refuses artifact roots inside its own checkout, so the work folder mu
   - `config/` (site map), `.env`, `known_hosts`, `logs`, `backups`.
 - **`verify_engine_copy()` rejects** any other file.
 - **The engine runs with:**
-  - a synthetic customer (`SYSOPTY_CUSTOMER`) and a synthetic site map;
+  - a synthetic customer (`SYSDOCO_CUSTOMER`) and a synthetic site map;
   - a non-existent WAN export path;
-  - `ASBUILT_PANORAMA=offline` and `SYSOPTY_NO_ENV_FILES=1`.
+  - `ASBUILT_PANORAMA=offline` and `SYSDOCO_NO_ENV_FILES=1`.
 
   So the offline report cannot read customer reference data even by its fallback paths.
 
@@ -121,7 +121,7 @@ The engine refuses artifact roots inside its own checkout, so the work folder mu
 - Graphviz `dot`.
 - Playwright with Chromium, and Edge or Chrome for the engine's VLAN-map snapshotter.
 - `pypdfium2`, installed beside the build scripts: `pip install --target build/.work/pylib pypdfium2`.
-- The Sysopty product checkout one folder above `sysopty_site/`, read only.
+- The SysDoco product checkout one folder above `sysdoco_site/`, read only.
 
 ## Validation
 

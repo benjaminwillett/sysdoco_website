@@ -1,4 +1,4 @@
-"""Runs the real, unmodified Sysopty engine over the synthetic evidence, in isolation.
+"""Runs the real, unmodified SysDoco engine over the synthetic evidence, in isolation.
 
 1. The product's code is copied from the checkout into an engine folder by an allowlist:
    Python source plus four named reference files. Customer data that the engine would
@@ -23,10 +23,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SITE_ROOT = HERE.parents[1]
-PLATFORM_SETTING = "SYSOPTY_PLATFORM_ROOT"     # the Sysopty platform checkout (read only)
-PYTHON_SETTING = "SYSOPTY_PLATFORM_PYTHON"     # a Python with the platform's requirements
-WORK = Path(os.environ.get("SYSOPTY_SYNTH_WORK") or
-            Path(os.environ.get("LOCALAPPDATA", Path.home())) / "SysoptySiteBuild" / "synthetic")
+PLATFORM_SETTING = "SYSDOCO_PLATFORM_ROOT"     # the SysDoco platform checkout (read only)
+PYTHON_SETTING = "SYSDOCO_PLATFORM_PYTHON"     # a Python with the platform's requirements
+WORK = Path(os.environ.get("SYSDOCO_SYNTH_WORK") or
+            Path(os.environ.get("LOCALAPPDATA", Path.home())) / "SysDocoSiteBuild" / "synthetic")
 ENGINE = WORK / "engine"
 CUSTOMER = "Riverside Technology Group"
 
@@ -43,7 +43,7 @@ PLOTLY_LIBRARY = "_assets/plotly.min.js"
 REFERENCE_DATE = datetime(2026, 10, 20, 2, 0).timestamp()      # the evidence's collection date
 # Never present in the copy (checked after copying).
 FORBIDDEN = ["All_Sites", "Panorama", "known_hosts", "logs", "backups", "config", ".env", ".env.enc",
-             "*Customer_Portal_Data_Services*.csv", "*Device Schedule*", "company_logo.png", "sysopty_site"]
+             "*Customer_Portal_Data_Services*.csv", "*Device Schedule*", "company_logo.png", "sysdoco_site"]
 
 sys.path.insert(0, str(HERE))
 import network as N        # noqa: E402
@@ -54,10 +54,10 @@ def platform_root() -> Path:
     """The platform checkout the build reads: explicit, never a folder that happens to be nearby."""
     value = os.environ.get(PLATFORM_SETTING)
     if not value:
-        raise SystemExit(f"set {PLATFORM_SETTING} (or pass --platform) to the Sysopty platform checkout")
+        raise SystemExit(f"set {PLATFORM_SETTING} (or pass --platform) to the SysDoco platform checkout")
     root = Path(value).resolve()
     if not (root / "sysopty.py").is_file():
-        raise SystemExit(f"{PLATFORM_SETTING}={root}: not a Sysopty platform checkout (no sysopty.py)")
+        raise SystemExit(f"{PLATFORM_SETTING}={root}: not a SysDoco platform checkout (no sysopty.py)")
     return root
 
 
@@ -119,19 +119,19 @@ def verify_engine_copy():
 
 def env() -> dict:
     # PYTHONPATH too: the engine uses the platform's own environment, and its evidence boundary refuses any other path.
-    e = {k: v for k, v in os.environ.items() if not k.startswith(("SYSOPTY_", "ASBUILT_")) and k != "PYTHONPATH"}
+    e = {k: v for k, v in os.environ.items() if not k.startswith(("SYSDOCO_", "ASBUILT_")) and k != "PYTHONPATH"}
     e.update({
-        "SYSOPTY_ARTIFACT_ROOT": str(WORK / "artifacts"),
+        "SYSDOCO_ARTIFACT_ROOT": str(WORK / "artifacts"),
         # Never this machine's configuration: a customer's conventions or WAN clouds must not reach the demo.
-        "SYSOPTY_HOME": str(WORK / "home"),
-        "SYSOPTY_NAMING_CONVENTIONS": "none",
-        "SYSOPTY_CUSTOMER": CUSTOMER,
-        "SYSOPTY_SITE_MAP": str(WORK / "site_map.json"),
-        "SYSOPTY_WAN_EXPORT": str(WORK / "no-wan-export.csv"),     # does not exist: no WAN data
-        "SYSOPTY_NO_ENV_FILES": "1",
+        "SYSDOCO_HOME": str(WORK / "home"),
+        "SYSDOCO_NAMING_CONVENTIONS": "none",
+        "SYSDOCO_CUSTOMER": CUSTOMER,
+        "SYSDOCO_SITE_MAP": str(WORK / "site_map.json"),
+        "SYSDOCO_WAN_EXPORT": str(WORK / "no-wan-export.csv"),     # does not exist: no WAN data
+        "SYSDOCO_NO_ENV_FILES": "1",
         "ASBUILT_PANORAMA": "offline",
-        "ASBUILT_LOGO": str(WORK / "sysopty_logo.png"),
-        "ASBUILT_AUTHOR": "Sysopty",
+        "ASBUILT_LOGO": str(WORK / "sysdoco_logo.png"),
+        "ASBUILT_AUTHOR": "SysDoco",
         # The engine's explicit sample setting: the reports say on the cover, in every footer and in
         # their metadata that they are a public synthetic sample (never inferred from a name).
         "ASBUILT_PUBLICATION": "synthetic-sample",
@@ -321,7 +321,7 @@ def run_reports(sites=None) -> dict:
 def _run_report(site, out, root) -> Path:
     r = subprocess.run([platform_python(), "sysopty.py", "report", "--site", site, "--output", str(out / site),
                         "--runs-dir", str(WORK / "runs"), "--json", str(WORK / f"report_run_{site}.json")],
-                       cwd=ENGINE, env={**env(), "SYSOPTY_ARTIFACT_ROOT": root},
+                       cwd=ENGINE, env={**env(), "SYSDOCO_ARTIFACT_ROOT": root},
                        capture_output=True, text=True, encoding="utf-8")
     found = sorted((out / site).rglob("devices_report_*.pdf"))
     status = [ln for ln in r.stdout.splitlines() if "Status:" in ln or "validation" in ln.lower()]

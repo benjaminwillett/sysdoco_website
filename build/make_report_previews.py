@@ -1,4 +1,4 @@
-"""Render the illustrative Sysopty report pages shown on the homepage (synthetic Riverside Technology Group data).
+"""Render the illustrative SysDoco report pages shown on the homepage (synthetic Riverside Technology Group data).
 
 Usage: python build/make_report_previews.py <repo root> <work folder>
 Writes public/img/hero/*.webp and public/img/gallery/*.webp. Needs Playwright (Chromium) and Pillow.
@@ -57,7 +57,7 @@ td{padding:8px 10px;border-bottom:1px solid #efe6d3;vertical-align:top}
 
 def chrome(body, w, h, page_no, ctx="Cloud &amp; Virtual Infrastructure As-Built · Riverside Technology Group"):
     return f"""<!doctype html><meta charset="utf-8"><style>{CSS}.page{{width:{w}px;height:{h}px}}</style>
-<div class="page"><div class="hdr"><div class="logo">{MARK.format(s=24)}Sysopty</div><div class="ctx">{ctx}</div></div>
+<div class="page"><div class="hdr"><div class="logo">{MARK.format(s=24)}SysDoco</div><div class="ctx">{ctx}</div></div>
 {body}
 <div class="ftr"><span>Illustrative preview · synthetic data · Riverside Technology Group is a fictional organisation</span><span>{page_no}</span></div></div>"""
 
@@ -104,7 +104,7 @@ cover = f"""<!doctype html><meta charset="utf-8"><style>{CSS}
 .meta{{margin:auto 62px 70px}}
 .meta td{{padding:10px 0;font-size:12.5px;border-bottom:1px solid #efe6d3}}
 .meta td:first-child{{width:170px;font-weight:600;color:#4a3a22}}
-</style><div class="page"><div class="top"><div class="logo">{MARK.format(s=40)}Sysopty</div><span class="pill">Illustrative preview · synthetic data</span></div>
+</style><div class="page"><div class="top"><div class="logo">{MARK.format(s=40)}SysDoco</div><span class="pill">Illustrative preview · synthetic data</span></div>
 <div class="band"><span class="k">Cloud &amp; virtual infrastructure as-built</span><h1>Riverside Technology Group</h1><p class="o">Cloud and virtual estate</p><p>Microsoft Azure, Amazon AWS, Google Cloud Platform, VMware NSX, VMware ESXi and vCenter</p></div>
 <div class="meta"><table>{rows([
     ["Organisation", "Riverside Technology Group"],

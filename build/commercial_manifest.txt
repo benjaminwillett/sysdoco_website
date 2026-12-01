@@ -17,7 +17,7 @@ build/synthetic/evidence.py
 build/synthetic/network.py
 build/synthetic/validate.py
 deploy/Caddyfile
-deploy/sysopty-site.service
+deploy/sysdoco-site.service
 public/THIRD_PARTY_NOTICES.txt
 public/css/site.css
 public/favicon.ico
@@ -26,8 +26,8 @@ public/fonts/OFL-Poppins.txt
 public/fonts/inter-latin-var.woff2
 public/fonts/poppins-latin-500.woff2
 public/fonts/poppins-latin-600.woff2
+public/img/appdoco-mark.svg
 public/img/apple-touch-icon.png
-public/img/appopty-mark.svg
 public/img/favicon-32.png
 public/img/favicon-48.png
 public/img/gallery/aws-1400.webp
@@ -57,11 +57,11 @@ public/img/hero/page3-1200.webp
 public/img/hero/page3-480.webp
 public/img/hero/page3-640.webp
 public/img/hero/page3-full.webp
-public/img/netopty-mark.svg
+public/img/netdoco-mark.svg
 public/img/network-texture.svg
 public/img/og-image.png
-public/img/secopty-mark.svg
-public/img/sysopty-mark.svg
+public/img/secdoco-mark.svg
+public/img/sysdoco-mark.svg
 public/img/vendors/arista.svg
 public/img/vendors/aws.svg
 public/img/vendors/azure.svg

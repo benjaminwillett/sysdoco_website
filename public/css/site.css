@@ -1,4 +1,4 @@
-/* Sysopty marketing site. Amber on warm charcoal; layout shared with the Netopty and Secopty sites. */
+/* SysDoco marketing site. Amber on warm charcoal; layout shared with the NetDoco and SecDoco sites. */
 
 /* Self-hosted fonts (SIL Open Font License; see /fonts/OFL-*.txt). Latin subset only. */
 @font-face {
@@ -743,7 +743,7 @@ p { margin: 0; }
 .vendor-support .vendor-note { margin-left: 0; margin-right: 0; text-align: left; }
 .coverage-guide { max-width: none; margin: 28px 0 0; }
 
-/* ---------- Sysopty report pages (2026-11) ---------- */
+/* ---------- SysDoco report pages (2026-11) ---------- */
 .sev-high { background: #b42318; }
 .finding-card.finding-high { border-left-color: #b42318; }
 /* The five reports and the evidence record: three cards a row, two on tablets. */

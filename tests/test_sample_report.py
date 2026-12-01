@@ -25,8 +25,8 @@ def test_no_document_is_published():
     assert docs == [] and package_release.APPROVED_DOCUMENTS == {}
 
 
-@pytest.mark.parametrize("path", ["/samples/other.pdf", "/samples/sysopty_sample_network_as-built_report.PDF",
-                                  "/img/x.pdf", "/samples/Sysopty_Sample_Network_As-Built_Report.pdf"])
+@pytest.mark.parametrize("path", ["/samples/other.pdf", "/samples/sysdoco_sample_network_as-built_report.PDF",
+                                  "/img/x.pdf", "/samples/SysDoco_Sample_Network_As-Built_Report.pdf"])
 def test_no_pdf_path_is_served(path):
     assert client().get(path).status_code == 404
 

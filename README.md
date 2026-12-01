@@ -1,9 +1,9 @@
-# Sysopty marketing site
+# SysDoco marketing site
 
-Single-page marketing site for https://sysopty.com/. It is plain HTML, CSS and JavaScript, plus a small Flask server for the enquiry form. There is no frontend build step, and nothing at runtime depends on the Sysopty product.
+Single-page marketing site for https://sysdoco.com/. It is plain HTML, CSS and JavaScript, plus a small Flask server for the enquiry form. There is no frontend build step, and nothing at runtime depends on the SysDoco product.
 
 ```
-sysopty_site/
+sysdoco_site/
   public/              everything that is served (the only folder to deploy as static files)
     index.html         the page
     css/site.css       styles (palette tokens at the top)
@@ -36,12 +36,12 @@ python tests/browser_smoke.py   # navigation, gallery, lightbox, demo, sample do
 
 Messages are sent by SMTP using the settings in `.env.example`, which are read from environment variables. Credentials are never sent to the browser.
 
-**Submissions are not enabled until SMTP is configured.** Until `SYSOPTY_SMTP_HOST`, `SYSOPTY_MAIL_FROM` and `SYSOPTY_MAIL_TO` are set:
+**Submissions are not enabled until SMTP is configured.** Until `SYSDOCO_SMTP_HOST`, `SYSDOCO_MAIL_FROM` and `SYSDOCO_MAIL_TO` are set:
 - the endpoint answers `503`;
 - the page tells the visitor their message was not sent;
 - `/healthz` reports `"mail_configured": false`.
 
-To enable submissions, set those variables (plus a username and password if the mail server needs them) and a long random `SYSOPTY_FORM_SECRET`, then restart.
+To enable submissions, set those variables (plus a username and password if the mail server needs them) and a long random `SYSDOCO_FORM_SECRET`, then restart.
 
 ## Deployment
 
@@ -49,7 +49,7 @@ See **DEPLOYMENT_GUIDE.md** (architecture, environment, procedure, rollback, ver
 
 ## Product images (`build/`)
 
-Every screenshot, report page and the interactive demo on the page was rendered by the **real, unmodified Sysopty engine** from **synthetic evidence**. That evidence comes from the fictional Riverside Technology Group network (five sites, 124 devices), which was designed from scratch. No customer data is used.
+Every screenshot, report page and the interactive demo on the page was rendered by the **real, unmodified SysDoco engine** from **synthetic evidence**. That evidence comes from the fictional Riverside Technology Group network (five sites, 124 devices), which was designed from scratch. No customer data is used.
 
 ```bash
 python build/make_synthetic_assets.py --platform <platform checkout> --platform-python <its Python>   # all stages, about 15 minutes
@@ -57,7 +57,7 @@ python build/make_synthetic_assets.py --platform <platform checkout> --platform-
 ```
 
 - **SYNTHETIC_NETWORK_DESIGN.md:** the network.
-- **SYNTHETIC_EVIDENCE_GENERATOR.md:** how it is written as Sysopty evidence and run through the engine. The engine runs in isolation, from an allowlisted copy of its source, so it cannot read customer reference data.
+- **SYNTHETIC_EVIDENCE_GENERATOR.md:** how it is written as SysDoco evidence and run through the engine. The engine runs in isolation, from an allowlisted copy of its source, so it cannot read customer reference data.
 
 ## Report previews and documents
 
