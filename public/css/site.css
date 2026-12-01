@@ -762,3 +762,23 @@ p { margin: 0; }
 .related-link:hover { text-decoration: underline; }
 .related.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 1080px) { .related.three { grid-template-columns: 1fr; } }
+
+/* ---------- Layout fixes (2026-12) ---------- */
+/* Headings wrap evenly, so no word is left alone on the last line. */
+h1, h2, h3, h4 { text-wrap: balance; }
+/* Closing call to action: the buttons share one width. */
+.enquiry-actions { justify-items: stretch; }
+.enquiry-actions .btn { width: 100%; justify-content: center; }
+/* Vendor logos: five even columns across the container, every card labelled. */
+.vendor-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; }
+.vendor-grid li { min-height: 96px; }
+@media (max-width: 760px) { .vendor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Gallery thumbnails are a crop of the page: fade the cut edges so the crop reads as deliberate,
+   and keep the Enlarge hint clear of the page header. The lightbox shows the whole page. */
+.shot-frame img {
+  -webkit-mask-image: linear-gradient(to right, #000 70%, transparent 97%), linear-gradient(to bottom, #000 72%, transparent 98%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, #000 70%, transparent 97%), linear-gradient(to bottom, #000 72%, transparent 98%);
+  mask-composite: intersect;
+}
+.shot-frame .zoom-hint { top: auto; bottom: 40px; }

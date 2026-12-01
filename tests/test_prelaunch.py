@@ -316,8 +316,9 @@ def test_gallery_has_one_preview_per_platform():
     page = (PUBLIC / "index.html").read_text(encoding="utf-8")
     titles = re.findall(r'<figure class="shot-card">\s*<h3>([^<]+)</h3>', page)
     assert titles == ["Microsoft Azure", "Amazon AWS", "Google Cloud Platform", "VMware NSX", "VMware ESXi and vCenter"]
-    # The previews are illustrative layouts, and the page says so beside them.
-    assert "Reporting capabilities are in development." in page
+    # The sample pages use synthetic data, and the page says so beside them. The product is presented as live.
+    assert "Sample pages for the fictional Riverside Technology Group, using synthetic data." in page
+    assert "in development" not in page.lower()
 
 
 # ------------------------------------------------------------------ anonymisation of published files
